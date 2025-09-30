@@ -26,7 +26,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import com.microsoft.identity.client.AcquireTokenParameters;
 import com.microsoft.identity.client.AcquireTokenSilentParameters;
@@ -578,7 +577,7 @@ public class MsalPlugin extends CordovaPlugin {
         try {
             acct.put("id", account.getId());
             acct.put("username", account.getUsername());
-            acct.put("claims", processClaims(Objects.requireNonNull(account.getClaims())));
+            acct.put("claims", processClaims(account.getClaims()));
         } catch (JSONException e) {
             MsalPlugin.this.callbackContext.error(e.getMessage());
         }
